@@ -1,0 +1,13 @@
+{
+  "name": "How Bad Do You Want It? Digital Companion",
+  "short_name": "HBDYWI",
+  "start_url": "./#/journey",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcf4e8",
+  "theme_color": "#66061e",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
