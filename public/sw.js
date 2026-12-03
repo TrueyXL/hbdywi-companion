@@ -1,5 +1,5 @@
 /* offline shell: network-first for app files so updates land, cache fallback offline */
-const CACHE = 'hbc-v1';
+const CACHE = 'hbc-v2';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/config.js', 'js/content.js', 'js/store.js', 'js/app.js',
   'img/cover.jpg', 'img/icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
