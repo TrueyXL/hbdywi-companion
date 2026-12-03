@@ -1,3 +1,5 @@
 work/
 .superpowers/
 .DS_Store
+public/js/content.js
+access-code.txt
