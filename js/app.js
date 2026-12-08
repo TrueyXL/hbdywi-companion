@@ -251,6 +251,23 @@
   }
 
   // ---------- Journey ----------
+  // "Put it on your phone" card: hidden once installed or dismissed.
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
+  const isApp = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  function installCard() {
+    if (isApp() || S.state.prefs.installHidden) return null;
+    const card = h('div', { class: 'card install' },
+      h('img', { src: 'img/icon-180.png', alt: '', class: 'iicon' }),
+      h('div', null,
+        h('div', { class: 'kicker' }, 'Use it like an app'),
+        h('p', null, 'Put your Companion on your phone’s home screen. It takes one minute.'),
+        h('div', { class: 'irow' },
+          installEvt ? h('button', { class: 'btn small', onclick: async () => { installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; if (r.outcome === 'accepted') card.remove(); } }, 'Add it now') : null,
+          h('a', { class: 'btn small' + (installEvt ? ' ghost' : ''), href: 'install.html' }, 'Show me how'),
+          h('button', { class: 'linkish', onclick: () => { S.state.prefs.installHidden = true; S.save(); card.remove(); } }, 'I’ve done this'))));
+    return card;
+  }
   function myItCard(compact) {
     const inp = h('input', { class: 'in myit-in', value: S.state.myIt || '', placeholder: 'Name the goal you are working toward', 'aria-label': 'MY IT' });
     inp.addEventListener('input', () => { S.state.myIt = inp.value; S.save(); });
@@ -277,7 +294,9 @@
           h('h1', null, 'Your 24-day companion'),
           h('p', null, C.volume.subtitle + '. Open any day, and the companion keeps your place.'),
           h('a', { class: 'btn', href: `#/${last.tab || 'today'}/${lastDay}` }, started ? `Continue Day ${NUMW[lastDay] || lastDay}` : 'Begin Day One'))),
+      installCard(),
       myItCard(),
+      prayerTeamCard(lastDay),
       h('a', { class: 'card stat', href: '#/victory' },
         h('b', null, done.length), h('span', null, done.length === 1 ? 'completed move' : 'completed moves'),
         h('small', null, 'Actual actions you checked off in your MOVE Log →')),
@@ -324,6 +343,7 @@
       sec('reflection', r.label ? `Reflection · ${r.label}` : 'Reflect on This', true, reflection),
       sec('assignment', 'Action Assignment', false, assignment),
       c.note.length ? h('aside', { class: 'note' }, h('small', null, 'Beat Procrastination Note'), paras(c.note)) : null,
+      n > 1 ? prayerTeamCard(n, true) : null,
       c.footnote.length ? h('div', { class: 'foot' }, paras(c.footnote)) : null,
       h('p', { class: 'fhelp center flow' }, 'Next: pray, then log your moves.'),
       h('div', { class: 'next-row' },
@@ -490,14 +510,14 @@
       h('p', { class: 'fhelp center' }, 'Prayer is never scored or counted as a move.'));
   }
   // People from Day One (support) and Day Three (team check-in), merged by name.
-  function prayerTeamCard(n) {
+  function prayerTeamCard(n, closed) {
     const d1 = (S.state.days[1] || {}).f || {}, d3 = (S.state.days[3] || {}).f || {};
     const team = new Map();
     (d1.support || []).forEach((p) => { const nm = (p.name || '').trim(); if (nm) team.set(nm.toLowerCase(), { name: nm, status: p.status, comm: p.comm, checkin: p.checkin }); });
     (d3.team || []).forEach((r) => { const nm = ((r && r[0]) || '').trim(); if (!nm) return;
       const k = nm.toLowerCase(), cur = team.get(k) || { name: nm }; if ((r[1] || '').trim()) cur.check = r[1].trim(); team.set(k, cur); });
     const list = [...team.values()];
-    return h('details', { class: 'card pteam', open: list.length ? true : null },
+    return h('details', { class: 'card pteam', open: list.length && !closed ? true : null },
       h('summary', null, h('span', { class: 'kicker' }, 'My Prayer Team'), h('small', null, list.length ? ` ${list.length} ${list.length === 1 ? 'person' : 'people'}` : '')),
       list.length ? h('ul', { class: 'bul' }, list.map((p) => h('li', null, h('b', null, p.name),
           [p.status, p.check && `Day 3: ${p.check}`, p.comm, p.checkin].filter(Boolean).length ? h('small', null, ' · ' + [p.status, p.check && `Day 3: ${p.check}`, p.comm, p.checkin].filter(Boolean).join(' · ')) : null)))
@@ -576,6 +596,7 @@
           const a = h('a', { href: URL.createObjectURL(S.exportJSON()), download: `hbdywi-companion-${new Date().toISOString().slice(0, 10)}.json` }); a.click();
         } }, 'Export all my entries'),
         h('a', { class: 'btn ghost', href: '#/victory', onclick: closeSheet }, 'Victory Record (PDF / print)'),
+        h('a', { class: 'btn ghost', href: 'install.html' }, 'Put it on my phone’s home screen'),
         S.cloud ? h('button', { class: 'btn ghost', onclick: async () => { await S.signOut(); closeSheet(); render(); } }, 'Sign out') : null),
       h('details', { class: 'danger' }, h('summary', null, 'Delete my entries'),
         h('p', null, S.cloud ? 'This permanently deletes every entry and your account. It can’t be undone. Export first if you want a copy.' : 'This permanently deletes every entry on this device. It can’t be undone. Export first if you want a copy.'),
