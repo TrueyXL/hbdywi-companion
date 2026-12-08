@@ -39,7 +39,9 @@
   form.addEventListener('submit', (e) => { e.preventDefault(); if (norm(input.value)) attempt(input.value); });
   const saved = (() => { try { return localStorage.getItem(KEY); } catch (e) { return null; } })();
   const fromLink = new URLSearchParams(location.search).get('code');
-  if (fromLink) history.replaceState(null, '', location.pathname + location.hash);
+  // The code stays in the address while in the browser, so a home-screen copy opens without asking again.
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (fromLink && standalone) history.replaceState(null, '', location.pathname + location.hash);
   const first = fromLink || saved;
   if (first) attempt(first, true).then((ok) => { if (!ok) { try { localStorage.removeItem(KEY); } catch (e) {} gate.hidden = false; input.focus(); } });
   else { gate.hidden = false; input.focus(); }
