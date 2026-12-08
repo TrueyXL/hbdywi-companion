@@ -274,7 +274,7 @@
         h('img', { src: CFG.theme.cover, alt: 'How Bad Do You Want It? Volume One Companion Workbook cover', class: 'cover' }),
         h('div', null,
           h('div', { class: 'kicker gold' }, `${C.volume.name} · Digital Companion`),
-          h('h1', null, 'Your 24-day journey'),
+          h('h1', null, 'Your 24-day companion'),
           h('p', null, C.volume.subtitle + '. Open any day, and the companion keeps your place.'),
           h('a', { class: 'btn', href: `#/${last.tab || 'today'}/${lastDay}` }, started ? `Continue Day ${NUMW[lastDay] || lastDay}` : 'Begin Day One'))),
       myItCard(),
@@ -325,9 +325,9 @@
       sec('assignment', 'Action Assignment', false, assignment),
       c.note.length ? h('aside', { class: 'note' }, h('small', null, 'Beat Procrastination Note'), paras(c.note)) : null,
       c.footnote.length ? h('div', { class: 'foot' }, paras(c.footnote)) : null,
+      h('p', { class: 'fhelp center flow' }, 'Next: pray, then log your moves.'),
       h('div', { class: 'next-row' },
-        h('a', { class: 'btn ghost', href: `#/prayer/${n}` }, 'Prayer Journal'),
-        h('a', { class: 'btn', href: `#/moves/${n}` }, 'MOVE Log for today')));
+        h('a', { class: 'btn', href: `#/prayer/${n}` }, 'Next: Prayer Journal →')));
   }
   function resumeSection() {
     const id = S.state.last.section; if (!id) return;
@@ -484,7 +484,25 @@
         h('div', { class: 'microw' }, mic, micLabel),
         review, ta,
         h('div', { class: 'jfoot' }, h('span', null, 'Private entry'), h('span', null, 'Autosave'), wc, h('span', null, `Suggested maximum: ${CFG.prayerWordGuide.toLocaleString()} words`))),
+      prayerTeamCard(n),
+      h('div', { class: 'next-row' },
+        h('a', { class: 'btn', href: `#/moves/${n}` }, 'Next: MOVE Log →')),
       h('p', { class: 'fhelp center' }, 'Prayer is never scored or counted as a move.'));
+  }
+  // People from Day One (support) and Day Three (team check-in), merged by name.
+  function prayerTeamCard(n) {
+    const d1 = (S.state.days[1] || {}).f || {}, d3 = (S.state.days[3] || {}).f || {};
+    const team = new Map();
+    (d1.support || []).forEach((p) => { const nm = (p.name || '').trim(); if (nm) team.set(nm.toLowerCase(), { name: nm, status: p.status, comm: p.comm, checkin: p.checkin }); });
+    (d3.team || []).forEach((r) => { const nm = ((r && r[0]) || '').trim(); if (!nm) return;
+      const k = nm.toLowerCase(), cur = team.get(k) || { name: nm }; if ((r[1] || '').trim()) cur.check = r[1].trim(); team.set(k, cur); });
+    const list = [...team.values()];
+    return h('details', { class: 'card pteam', open: list.length ? true : null },
+      h('summary', null, h('span', { class: 'kicker' }, 'My Prayer Team'), h('small', null, list.length ? ` ${list.length} ${list.length === 1 ? 'person' : 'people'}` : '')),
+      list.length ? h('ul', { class: 'bul' }, list.map((p) => h('li', null, h('b', null, p.name),
+          [p.status, p.check && `Day 3: ${p.check}`, p.comm, p.checkin].filter(Boolean).length ? h('small', null, ' · ' + [p.status, p.check && `Day 3: ${p.check}`, p.comm, p.checkin].filter(Boolean).join(' · ')) : null)))
+        : h('p', { class: 'muted' }, 'No one yet. You build your prayer team on Day One and check in with them on Day Three.'),
+      h('p', { class: 'fhelp' }, h('a', { href: '#/today/1' }, 'Edit on Day One'), ' · ', h('a', { href: '#/today/3' }, 'Day Three check-in')));
   }
   function micConsent(then) {
     openSheet(h('div', null,

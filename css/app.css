@@ -303,3 +303,6 @@ body.gated{overflow:hidden}
 .gate-msg.err{color:var(--accent);font-weight:600}
 .gate-foot{margin:6px 0 0;font-size:12px;color:#9a8085}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.pteam{margin-top:16px}.pteam summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:6px}.pteam summary::-webkit-details-marker{display:none}.pteam li small{opacity:.75}
+.flow{margin-top:22px;margin-bottom:-8px}
