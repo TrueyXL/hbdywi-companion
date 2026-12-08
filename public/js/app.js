@@ -296,6 +296,7 @@
           h('a', { class: 'btn', href: `#/${last.tab || 'today'}/${lastDay}` }, started ? `Continue Day ${NUMW[lastDay] || lastDay}` : 'Begin Day One'))),
       installCard(),
       myItCard(),
+      prayerTeamCard(lastDay),
       h('a', { class: 'card stat', href: '#/victory' },
         h('b', null, done.length), h('span', null, done.length === 1 ? 'completed move' : 'completed moves'),
         h('small', null, 'Actual actions you checked off in your MOVE Log →')),
@@ -342,6 +343,7 @@
       sec('reflection', r.label ? `Reflection · ${r.label}` : 'Reflect on This', true, reflection),
       sec('assignment', 'Action Assignment', false, assignment),
       c.note.length ? h('aside', { class: 'note' }, h('small', null, 'Beat Procrastination Note'), paras(c.note)) : null,
+      n > 1 ? prayerTeamCard(n, true) : null,
       c.footnote.length ? h('div', { class: 'foot' }, paras(c.footnote)) : null,
       h('p', { class: 'fhelp center flow' }, 'Next: pray, then log your moves.'),
       h('div', { class: 'next-row' },
@@ -508,14 +510,14 @@
       h('p', { class: 'fhelp center' }, 'Prayer is never scored or counted as a move.'));
   }
   // People from Day One (support) and Day Three (team check-in), merged by name.
-  function prayerTeamCard(n) {
+  function prayerTeamCard(n, closed) {
     const d1 = (S.state.days[1] || {}).f || {}, d3 = (S.state.days[3] || {}).f || {};
     const team = new Map();
     (d1.support || []).forEach((p) => { const nm = (p.name || '').trim(); if (nm) team.set(nm.toLowerCase(), { name: nm, status: p.status, comm: p.comm, checkin: p.checkin }); });
     (d3.team || []).forEach((r) => { const nm = ((r && r[0]) || '').trim(); if (!nm) return;
       const k = nm.toLowerCase(), cur = team.get(k) || { name: nm }; if ((r[1] || '').trim()) cur.check = r[1].trim(); team.set(k, cur); });
     const list = [...team.values()];
-    return h('details', { class: 'card pteam', open: list.length ? true : null },
+    return h('details', { class: 'card pteam', open: list.length && !closed ? true : null },
       h('summary', null, h('span', { class: 'kicker' }, 'My Prayer Team'), h('small', null, list.length ? ` ${list.length} ${list.length === 1 ? 'person' : 'people'}` : '')),
       list.length ? h('ul', { class: 'bul' }, list.map((p) => h('li', null, h('b', null, p.name),
           [p.status, p.check && `Day 3: ${p.check}`, p.comm, p.checkin].filter(Boolean).length ? h('small', null, ' · ' + [p.status, p.check && `Day 3: ${p.check}`, p.comm, p.checkin].filter(Boolean).join(' · ')) : null)))
