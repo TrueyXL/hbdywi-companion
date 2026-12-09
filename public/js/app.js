@@ -590,14 +590,15 @@
     openSheet(h('div', null,
       h('h3', { class: 'h3' }, 'Your account and entries'),
       S.cloud ? h('p', null, `Signed in as ${u ? u.email : ''}. Your entries sync to your account and are visible only to you.`)
-        : h('p', null, 'Your entries are saved privately in this browser on this device. Accounts with sign-in and sync across devices switch on when the companion is connected to its server.'),
+        : h('p', null, (window.HB_ACCOUNT && window.HB_ACCOUNT.email ? `Logged in as ${window.HB_ACCOUNT.email} (the same login as the leader dashboard). ` : '') + 'Your entries are saved privately in this browser on this device.'),
       h('div', { class: 'stack' },
         h('button', { class: 'btn ghost', onclick: () => {
           const a = h('a', { href: URL.createObjectURL(S.exportJSON()), download: `hbdywi-companion-${new Date().toISOString().slice(0, 10)}.json` }); a.click();
         } }, 'Export all my entries'),
         h('a', { class: 'btn ghost', href: '#/victory', onclick: closeSheet }, 'Victory Record (PDF / print)'),
         h('a', { class: 'btn ghost', href: 'install.html' }, 'Put it on my phone’s home screen'),
-        S.cloud ? h('button', { class: 'btn ghost', onclick: async () => { await S.signOut(); closeSheet(); render(); } }, 'Sign out') : null),
+        S.cloud ? h('button', { class: 'btn ghost', onclick: async () => { await S.signOut(); closeSheet(); render(); } }, 'Sign out')
+          : window.HB_SIGNOUT ? h('button', { class: 'btn ghost', onclick: () => window.HB_SIGNOUT() }, 'Log out (your entries stay on this device)') : null),
       h('details', { class: 'danger' }, h('summary', null, 'Delete my entries'),
         h('p', null, S.cloud ? 'This permanently deletes every entry and your account. It can’t be undone. Export first if you want a copy.' : 'This permanently deletes every entry on this device. It can’t be undone. Export first if you want a copy.'),
         delBox,

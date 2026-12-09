@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How Bad Do You Want It? · Digital Companion</title>
@@ -22,16 +22,30 @@
 <body class="gated">
 <div id="gate" class="gate" hidden>
   <div class="gate-bg" aria-hidden="true"></div>
-  <form id="gate-form" class="gate-card" autocomplete="off">
+  <form id="gate-form" class="gate-card" novalidate>
     <img src="img/icon-192.png" alt="" class="gate-logo">
     <p class="gate-kicker">Volume One · Digital Companion</p>
     <h1>How Bad Do You Want It?</h1>
-    <p class="gate-lead">Enter your access code to open your workbook.</p>
-    <label for="gate-code" class="sr">Access code</label>
-    <input id="gate-code" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="HBD-XXXX-XXXX" maxlength="20">
-    <button type="submit" class="btn-gate">Open my workbook</button>
+    <p class="gate-lead" id="gate-lead">Log in to open your workbook.</p>
+    <div id="gate-step-login">
+      <label for="gate-email" class="gate-label">Email</label>
+      <input id="gate-email" type="email" autocomplete="username" placeholder="you@email.com" required>
+      <label for="gate-secret" class="gate-label">Password <span class="gate-hint">or one-time code</span></label>
+      <input id="gate-secret" type="password" autocomplete="current-password" placeholder="Your password" required>
+      <button type="submit" class="btn-gate">Log in</button>
+      <p class="gate-foot gate-links"><button type="button" class="linkish" id="gate-code-btn">First time here, or forgot your password? <b>Email me a code</b></button></p>
+      <p class="gate-same">Lead an Accountability Circle? Use the <b>same email and password</b> as your leader dashboard.</p>
+    </div>
+    <div id="gate-step-pw" hidden>
+      <label for="gate-pw1" class="gate-label">Choose your password</label>
+      <input id="gate-pw1" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8">
+      <label for="gate-pw2" class="gate-label">Type it again</label>
+      <input id="gate-pw2" type="password" autocomplete="new-password" placeholder="Same password">
+      <button type="submit" class="btn-gate">Save password and open</button>
+      <p class="gate-same">This password also works on your leader dashboard, if you lead a circle.</p>
+    </div>
     <p id="gate-msg" class="gate-msg" role="status"></p>
-    <p class="gate-foot">Your code came with your copy of the book. Need help? Contact Imani Green.</p>
+    <p class="gate-foot">Need help? Email <a href="mailto:imanigreen.info@gmail.com">imanigreen.info@gmail.com</a></p>
     <p class="gate-foot"><a href="install.html">How to put the Companion on your phone</a></p>
   </form>
 </div>
