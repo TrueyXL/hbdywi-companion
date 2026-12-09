@@ -295,7 +295,7 @@ body.gated{overflow:hidden}
 .gate-kicker{margin:14px 0 2px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .gate-card h1{margin:0;font:800 30px/1.05 var(--cond);text-transform:uppercase;color:var(--brand)}
 .gate-lead{margin:10px 0 18px;color:var(--muted);font-size:15px}
-.gate-card input{width:100%;font:700 22px/1 var(--cond);letter-spacing:.14em;text-align:center;text-transform:uppercase;padding:14px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+.gate-card input{width:100%;font:500 17px/1.2 inherit;text-align:left;padding:13px 14px;margin-bottom:10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
 .gate-card input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(102,6,30,.12)}
 .btn-gate{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:linear-gradient(160deg,var(--brand),var(--accent));color:#fff;font-weight:700;font-size:16px;box-shadow:0 2px 0 var(--gold)}
 .btn-gate:disabled{opacity:.6}
@@ -312,3 +312,11 @@ body.gated{overflow:hidden}
 .install p{margin:4px 0 10px;font-size:17px}
 .irow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .linkish{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;padding:8px 4px}
+
+/* email + password login (shared with leaders.imanigreen.com) */
+.gate-label{display:block;text-align:left;font-size:13px;font-weight:700;color:var(--ink);margin:4px 0 5px}
+.gate-hint{font-weight:500;color:var(--muted)}
+.gate-links{margin-top:12px}
+.gate-links .linkish{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--brand);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gate-same{margin:10px 0 0;font-size:12.5px;color:var(--muted);background:rgba(244,182,24,.14);border-radius:10px;padding:8px 10px}
+.gate-msg.ok{color:#1f7a45;font-weight:600}

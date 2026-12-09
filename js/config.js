@@ -5,6 +5,9 @@
  * "this device only" mode (entries stay in the browser's local storage).
  */
 window.HB_CONFIG = {
+  // Shared login (same email + password as leaders.imanigreen.com): the Imani Green mail script.
+  accountApi: 'https://script.google.com/macros/s/AKfycbyKTVrl9mZz0Q4aVdZZynKaok6oX31zFuGtHAiOkb7nzu_hgPlsljbuCs31DHTmAXLd/exec',
+
   supabaseUrl: '',
   supabaseAnonKey: '',
 
